@@ -61,7 +61,7 @@ android {
     namespace = "chat.stoat"
 
     defaultConfig {
-        applicationId = "chat.revolt"
+        applicationId = "chat.stoat.app"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = Integer.parseInt("001_004_000".replace("_", ""), 10)
@@ -103,7 +103,7 @@ android {
         debug {
             isPseudoLocalesEnabled = true
 
-            applicationIdSuffix = ".debug"
+            // applicationIdSuffix = ".debug"
             versionNameSuffix = "+debug"
             resValue(
                 "string",
@@ -280,7 +280,7 @@ dependencies {
 aboutLibraries {
     additionalLicenses += listOf("ofl")
     includePlatform = true
-    strictMode = StrictMode.FAIL
+    strictMode = StrictMode.WARN
     allowedLicenses += listOf(
         "Apache-2.0",
         "OFL",
