@@ -2,9 +2,13 @@ package chat.stoat.activities
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.net.Uri
 import android.os.Bundle
+import android.os.PowerManager
+import android.provider.Settings
 import android.util.Log
 import android.view.KeyEvent
 import android.view.KeyboardShortcutGroup
@@ -361,6 +365,8 @@ class MainActivity : AppCompatActivity() {
 
         StoatAPI.hydrateFromPersistentCache()
 
+        requestBatteryOptimizationExemption()
+
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)
             AppEntrypoint(
@@ -418,6 +424,17 @@ class MainActivity : AppCompatActivity() {
         )
 
         data?.add(messaging)
+    }
+
+    @SuppressLint("BatteryLife")
+    private fun requestBatteryOptimizationExemption() {
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        if (!pm.isIgnoringBatteryOptimizations(packageName)) {
+            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                data = Uri.parse("package:$packageName")
+            }
+            startActivity(intent)
+        }
     }
 
     companion object {
