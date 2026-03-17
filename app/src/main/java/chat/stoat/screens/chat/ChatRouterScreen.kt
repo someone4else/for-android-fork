@@ -193,8 +193,9 @@ class ChatRouterViewModel @Inject constructor(
 
             val hasNotificationPermission =
                 NotificationManagerCompat.from(context).areNotificationsEnabled()
-            // right now we only show this in debug builds so Chucker can show its notification
-            if (!hasNotificationPermission && BuildConfig.DEBUG) {
+            if (hasNotificationPermission) {
+                setRegisterForNotifications()
+            } else if (BuildConfig.DEBUG) {
                 showNotificationRationale = true
             }
         }
